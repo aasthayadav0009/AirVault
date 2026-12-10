@@ -1,34 +1,39 @@
+
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Header, Footer, Button, Input, Modal } from '../../shared-ui/src';//yha par import kara shared-ui main se compontent import kar rhe hain.
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [showModal, setShowModal] = useState(false)
+  const [name, setName] = useState('')
+
+  const links = [
+    { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
+    { label: 'Contact', path: '/contact' },
+  ]
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="min-h-screen flex flex-col bg-page">
+      <Header logo="AirVault" links={links} phone="+911234567890" />
+
+      <main className="flex-1 w-full max-w-md mx-auto p-4 space-y-4">
+        <Input
+          label="Name"
+          name="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Enter your name"
+        />
+        <Button label="Open Modal" onClick={() => setShowModal(true)} />
+      </main>
+
+      <Modal isOpen={showModal} title="Hello" onClose={() => setShowModal(false)}>
+        <p className="text-muted mb-4">This is a modal.</p>
+        <Button label="Close" onClick={() => setShowModal(false)} />
+      </Modal>
+
+      <Footer brand="AirVault" tagline="Your trusted partner" />
+    </div>
   )
 }
 

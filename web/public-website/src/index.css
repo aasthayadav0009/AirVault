@@ -1,1 +1,16 @@
 @import "tailwindcss";
+@source "../../shared-ui/src";
+
+@theme {
+  --color-primary: #0284c7;
+  --color-primary-hover: #0369a1;
+  --color-page: #f0f9ff;
+  --color-card: #ffffff;
+  --color-overlay: rgb(0 0 0 / 0.4);
+  --color-heading: #1f2937;
+  --color-label: #374151;
+  --color-muted: #6b7280;
+  --color-on-primary: #ffffff;
+  --color-border: #d1d5db;
+  --color-danger: #ef4444;
+}
