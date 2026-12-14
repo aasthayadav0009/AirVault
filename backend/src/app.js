@@ -13,6 +13,6 @@ app.use(cors({
 app.use(express.json())
 app.use(rateLimiter)
 
-app.use('/api/health', healthRoutes)
+app.use('/api/health', healthRoutes);
 
 module.exports = app
