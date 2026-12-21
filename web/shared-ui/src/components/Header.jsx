@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function Header({ logo, links = [], phone }) {
+function Header({ logo, links = [] }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -19,18 +19,9 @@ function Header({ logo, links = [], phone }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={`tel:${phone}`}
-            className="bg-primary hover:bg-primary-hover text-on-primary font-semibold px-4 py-2 rounded-lg"
-          >
-            📞 <span className="hidden sm:inline">Call Now</span>
-          </a>
-
-          <button onClick={() => setOpen(!open)} className="md:hidden text-2xl text-heading">
-            {open ? '✕' : '☰'}
-          </button>
-        </div>
+        <button onClick={() => setOpen(!open)} className="md:hidden text-2xl text-heading">
+          {open ? '✕' : '☰'}
+        </button>
       </div>
 
       {/* Mobile menu */}
